@@ -17,4 +17,8 @@ public class LottoService {
         return purchasedLottos;
     }
 
+    public Result calculateResult(Lotto winningNumbers, int bonusNumber) {
+        WinningLotto winningLotto = new WinningLotto(winningNumbers, bonusNumber);
+        return new Result(purchasedLottos, winningLotto);
+    }
 }
