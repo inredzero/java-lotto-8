@@ -17,6 +17,11 @@ public class LottoController {
         lottoService.purchaseLotto(lottoMoney);
         outputView.printLottos(lottoService.getPurchasedLottos());
 
+        Lotto winningNumbers = inputView.inputWinningNumbers();
+        int bonusNumber = inputView.inputBonusNumber(winningNumbers);
+        Result result = lottoService.calculateResult(winningNumbers, bonusNumber);
 
+        outputView.printResult(result);
+        outputView.printProfitRate(result, lottoMoney);
     }
 }
